@@ -1,0 +1,324 @@
+/* Gemensamt för undersidorna (Filmer, Om oss, Kontakt): samma värld som startsidan */
+body{background:#000}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg::before{content:"";position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;opacity:.42;
+  background:conic-gradient(from 270deg,#000,#040d12 15%,#30758f 27%,#44A1C6 40%,#99cfe3 50%,#dbedf2 62%,#4d85a3 76%,#08171f 86%,#000);
+  animation:vrid 160s linear infinite}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent,rgba(0,0,0,.55) 70%)}
+@keyframes vrid{to{transform:rotate(360deg)}}
+main{position:relative;z-index:1}
+.nav{z-index:50}      /* menyn ligger alltid överst, så att loggan och länkarna går att klicka på */
+
+/* Menyn */
+.nav{position:fixed;padding-top:10px;padding-bottom:10px}
+/* nedåt: menyn glider undan. uppåt: den kommer tillbaka */
+.nav{transition:transform .55s cubic-bezier(.76,0,.18,1)}
+.nav.away{transform:translateY(-115%)}
+.nav.solid{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav-logo img{width:86px;height:86px}
+.nav nav a:not(.pill){padding:10px 14px;border-radius:999px;transition:background .3s,color .3s}
+.nav nav a:not(.pill)::after{display:none}
+.nav nav a:not(.pill):hover{background:rgba(218,215,212,.14)}
+.nav nav a[aria-current]{color:#000;background:var(--bone)}
+.nav nav{gap:clamp(4px,1vw,14px)}
+.nav .pill[aria-current]{background:var(--bone)}
+
+/* En mjuk toning bakom menyn, så att text som scrollar förbi inte krockar med den */
+.nav::before{content:"";position:absolute;inset:0 0 -46px 0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(2,6,9,.9),rgba(2,6,9,.55) 55%,transparent)}
+
+/* Sidhuvud med stor rubrik som reser sig */
+.s-head{padding:clamp(150px,17vw,240px) var(--pad) clamp(30px,4vw,60px)}
+.s-head h1{font-size:clamp(60px,13vw,220px);line-height:.88;letter-spacing:-.05em}
+.s-head h1 span{display:inline-block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em;vertical-align:top}
+.s-head h1 b{display:inline-block;font-weight:inherit;transform:translateY(112%);transition:transform 1.2s var(--ease)}
+.ready .s-head h1 b{transform:none}
+.ready .s-head h1 span:nth-child(2) b{transition-delay:.1s}
+
+/* Siffror som rullar fram, siffra för siffra */
+[data-count]{display:inline-flex;white-space:nowrap}
+.odo{display:inline-block;height:1em;overflow:hidden;line-height:1;vertical-align:top}
+.odo-col{display:block;transition:transform 1.7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * .13s)}
+.odo-col span{display:block;height:1em;line-height:1}
+.go .odo-col{transform:translateY(calc(var(--d) * -1em))}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
+.nums li{padding:2px clamp(18px,2.6vw,44px);border-left:1px solid var(--line)}
+.nums li:first-child{padding-left:0;border-left:0}
+.nums b{display:flex;align-items:baseline;font-size:clamp(44px,7vw,120px);font-weight:200;letter-spacing:-.03em;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.nums li > span{display:block;margin-top:10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* Avslutning och fot */
+.s-end{padding:clamp(60px,9vw,150px) var(--pad);display:grid;justify-items:center;gap:22px;text-align:center}
+.s-end h2{font-size:clamp(34px,5.4vw,88px)}
+.s-foot{display:flex;justify-content:space-between;gap:16px;padding:22px var(--pad);color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+.s-foot a:hover{color:var(--bone)}
+.s-mark{margin:0;padding:.06em 0 .1em;white-space:nowrap;overflow:hidden;text-align:center;font-weight:500;font-stretch:125%;letter-spacing:.07em;line-height:.86;color:var(--bone)}
+
+@media (max-width:760px){
+  .nav{padding-left:14px;padding-right:14px}
+  .nav-logo img{width:60px;height:60px}
+  .nav nav{font-size:15px;gap:4px}
+  .nav nav a:not(.pill){display:inline-flex;align-items:center;min-height:44px;padding:0 11px}
+  .nav .pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px}
+  .f-size button{min-height:44px;padding:0 20px;font-size:13px}
+  .s-foot{align-items:center}
+  .s-foot a{display:inline-flex;align-items:center;min-height:44px}
+  .s-end .btn{min-height:52px;padding:0 30px;font-size:16px}
+  .lightbox-close{min-height:48px;padding:0 20px;font-size:15px}
+  .k-after{justify-content:stretch!important}
+  .k-after .k-copy{width:100%;min-height:48px;font-size:13px}
+  .nums{grid-template-columns:1fr;gap:14px}
+  .nums li{padding:14px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .nums li:first-child{border-top:0;padding-top:0}
+  .nums b{font-size:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bg::before{animation:none}
+  .s-head h1 b{transform:none}
+  .odo-col{transition:none}
+}
+
+/* ===== Gemensamt sidhuvud och gemensam avslutning. Ändras här, så gäller det alla undersidor ===== */
+/* Rubriken: samma prismaljus som på startsidan ligger bakom ordet, och bokstäverna vänder färg där ljuset går igenom dem */
+.f-head{position:relative;isolation:isolate;overflow:hidden;height:clamp(360px,64svh,680px);display:grid;place-items:center;padding:0 var(--pad)}
+.f-prism{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.8s ease;
+  -webkit-mask-image:linear-gradient(#000 50%,transparent 94%);mask-image:linear-gradient(#000 50%,transparent 94%)}
+.ready .f-prism{opacity:.82}
+.f-prism i{position:absolute;left:50%;top:50%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;transform:rotate(var(--r,0deg))}
+.f-prism i::before{content:"";position:absolute;inset:0;animation:sway 17s ease-in-out infinite alternate;
+  background:conic-gradient(from 270deg,#000 0,#000 5%,#050f17 16%,#30758f 27%,#44A1C6 40%,#99cfe3 52%,#dbedf2 61%,#4d85a3 75%,#08171f 86%,#000 96%)}
+.f-prism::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 20vmin 12vmin at 50% 50%,rgba(0,0,0,.6),transparent)}
+@keyframes sway{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.f-head h1{margin:0;font-size:clamp(34px,5.6vw,92px);font-weight:500;font-stretch:125%;letter-spacing:.14em;line-height:.8;text-transform:uppercase;white-space:nowrap;color:var(--bone);
+  mix-blend-mode:difference;transform:translateY(calc(var(--s,0) * 16svh));
+  clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.6s var(--ease) .25s}
+.f-head h1 span{display:inline-block;margin-right:-.16em}
+.ready .f-head h1{clip-path:inset(-20% -2% -20% 0)}
+.f-note{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(18px,2.4vw,34px);margin:0;display:flex;justify-content:space-between;gap:16px;
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);opacity:0;transition:opacity 1s 1.2s}
+.ready .f-note{opacity:1}
+
+/* Avslutningen "Vill du göra film?": samma prismaljus som i sidhuvudet, stor knapp med vit text */
+.f-end{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:clamp(30px,3.4vw,50px);text-align:center;
+  min-height:clamp(300px,44svh,440px);padding:clamp(36px,4vw,60px) var(--pad)}
+.f-end h2{margin:0;font-size:clamp(34px,5.4vw,88px)}
+.f-end .btn{min-height:clamp(64px,5.4vw,80px);padding:0 clamp(40px,4.2vw,64px);font-size:clamp(19px,1.6vw,24px);color:#DAD7D4}
+.f-end .btn:hover{color:#000}
+.f-end .f-prism{-webkit-mask-image:linear-gradient(transparent 2%,#000 38%,#000 64%,transparent 98%);mask-image:linear-gradient(transparent 2%,#000 38%,#000 64%,transparent 98%)}
+.ready .f-end .f-prism{opacity:.7}
+.f-end .f-prism i::before{animation-duration:23s;animation-direction:alternate-reverse}
+.f-end .f-prism::after{background:radial-gradient(ellipse 62vmin 30vmin at 50% 50%,rgba(0,0,0,.78),rgba(0,0,0,.45) 55%,transparent)}
+@media (max-width:760px){
+  .f-head{height:clamp(320px,54svh,520px)}
+  .f-note{flex-direction:column;gap:6px;font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .f-prism i::before{animation:none}
+  .f-head h1{clip-path:none;transform:none;transition:none}
+}
+/* Blå knappar på undersidorna har vit text, ljus knapp med svart text när man pekar */
+.btn.solid{color:#DAD7D4}
+.btn.solid:hover{color:#000}
+
+/* Rubrik som en linje tvärs över sidan, samma som "Kunder — I urval" på startsidan */
+.k-line{display:flex;align-items:center;gap:clamp(14px,2vw,30px);margin:0;font-size:12px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap;color:var(--bone)}
+.k-line i{flex:1;height:1px;background:rgba(218,215,212,.38);transform-origin:0 50%}
+.f-note.k-line{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(14px,2vw,30px);font-size:12px;color:var(--bone)}
+@media (max-width:760px){.f-note.k-line{font-size:11.5px;gap:14px}}
+/* Sidrubriken är bara linjen: kort och mitt i ljuset, där den stora titeln stod förut */
+.f-head h1.k-line{width:clamp(250px,36vw,540px);font-size:clamp(12.5px,1.05vw,15px);font-weight:500;font-stretch:100%;letter-spacing:.34em;line-height:1;mix-blend-mode:normal;color:var(--bone);
+  transform:translateY(calc(var(--s,0) * 10svh))}
+.f-head h1.k-line span{display:block;margin:0}
+.f-head h1.k-line i{background:rgba(218,215,212,.6)}
+.f-head{height:clamp(300px,52svh,560px)}
+@media (max-width:760px){.f-head{height:clamp(260px,42svh,420px)}.f-head h1.k-line{width:min(76vw,340px);font-size:12.5px}}
+.f-head h1.k-line{text-shadow:0 0 14px rgba(0,0,0,.55)}
+
+/* Tunna lodräta linjer i fjärdedelar bakom innehållet på alla undersidor: ett stilla rutnät som håller ihop sidorna */
+main::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(218,215,212,.075) 1px,transparent 1px) calc(var(--pad) - .5px) 0/calc((100% - var(--pad) * 2) / 4) 100%}
+@media (max-width:760px){main::before{background-size:calc((100% - var(--pad) * 2) / 2) 100%}}
+
+/* När sidan öppnas snurrar strecket ett varv, som visaren på en filmklocka, och drar sedan ut sig till full längd. Orden kommer in när det har lagt sig */
+.f-head h1.k-line{clip-path:none;transition:none}
+.f-head h1.k-line i{transform-origin:50% 50%;transform:rotate(-450deg) scaleX(.16);transition:transform 1.9s cubic-bezier(.65,0,.15,1) .2s}
+.ready .f-head h1.k-line i{transform:none}
+.f-head h1.k-line span{opacity:0;transition:opacity .9s ease 1.7s,transform 1s var(--ease) 1.7s}
+.f-head h1.k-line span:first-child{transform:translateX(18px)}
+.f-head h1.k-line span:last-child{transform:translateX(-18px)}
+.ready .f-head h1.k-line span{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.f-head h1.k-line i,.f-head h1.k-line span{transform:none;opacity:1;transition:none}}
+
+/* Avslutningen, lugnare: mindre fråga och mindre knapp till vänster, kontaktuppgifterna i tre spalter till höger. Samma uppställning som på kontaktsidan */
+.f-end{grid-template-columns:repeat(12,1fr);column-gap:clamp(14px,1.6vw,26px);row-gap:28px;justify-items:start;align-items:start;align-content:center;text-align:left;
+  min-height:clamp(260px,38svh,400px);padding:clamp(48px,5vw,80px) var(--pad);border-top:1px solid var(--line)}
+.f-end .e-main{grid-column:1/7;display:grid;justify-items:start;gap:clamp(18px,1.8vw,26px)}
+.f-end h2{font-size:clamp(28px,3.2vw,50px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.f-end .btn{min-height:46px;padding:0 24px;font-size:15px}
+.f-end .e-col{grid-column:span 2;padding-top:.5em}
+.f-end .e-col h3{margin:0 0 12px;font-size:11.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.f-end .e-col p{margin:0;font-size:clamp(14px,1.1vw,16.5px);line-height:1.4}
+.f-end .e-col a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease),color .3s}
+.f-end .e-col a:hover{background-size:100% 1px;color:#DAD7D4}
+.ready .f-end .f-prism{opacity:.45}
+.f-end .f-prism::after{background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.35) 60%,transparent)}
+@media (max-width:1000px){
+  .f-end .e-main{grid-column:1/-1}
+  .f-end .e-col{grid-column:span 4;padding-top:0}
+}
+@media (max-width:760px){
+  .f-end{grid-template-columns:1fr 1fr;row-gap:24px;padding:44px var(--pad) 48px}
+  .f-end .e-col{grid-column:span 1}
+  .f-end .e-main + .e-col{grid-column:1/-1}
+  .f-end .btn{min-height:48px}
+  .f-end .e-col a{display:inline-block;padding:4px 0}
+}
+
+/* ===== Undersidornas gemensamma system: samma mått, samma rubriker och samma tvådelning på alla tre sidor =====
+   Varje avsnitt har en linjerubrik över hela bredden (vad avsnittet är) och under den en rad i två delar: det viktiga stort till vänster, detaljerna till höger. Inga rutor, inga lodräta linjer. */
+main::before{display:none}
+.p{padding:0 var(--pad)}
+.p-sec{margin-top:clamp(84px,10vw,160px)}
+.p-sec:first-child{margin-top:clamp(20px,3vw,48px)}
+.p-head{margin-bottom:clamp(30px,3.6vw,56px)}
+.p-two{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(14px,1.6vw,26px);row-gap:32px;align-items:start}
+.p-two > :first-child{grid-column:1/7}
+.p-two > :last-child{grid-column:8/13}
+.p-h{margin:0;font-size:clamp(28px,3.5vw,56px);font-weight:500;letter-spacing:-.038em;line-height:1.03;text-wrap:balance}
+.p-lab{margin:0;font-size:11.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.p-txt{margin:0;max-width:44ch;font-size:clamp(16px,1.25vw,19px);line-height:1.55;color:rgba(218,215,212,.84);text-wrap:pretty}
+.p-txt + .p-txt{margin-top:1em}
+.p-nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;margin:0;padding:clamp(18px,2vw,26px) 0 0;border-top:1px solid var(--line)}
+.p-nums b{display:flex;align-items:flex-start;font-size:clamp(30px,3.2vw,50px);font-weight:500;font-stretch:125%;letter-spacing:-.02em;line-height:1;color:var(--bone);font-variant-numeric:tabular-nums}
+.p-nums em{font-style:normal;font-size:.52em;line-height:1.15;margin-left:.06em;color:var(--blue)}
+.p-nums li > span{display:block;margin-top:10px;max-width:16ch;font-size:10.5px;letter-spacing:.14em;line-height:1.35;text-transform:uppercase;color:var(--dim)}
+.p-rows{margin:0}
+.p-rows > div{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(14px,1.6vw,26px);align-items:baseline;padding:clamp(14px,1.4vw,20px) 0;border-top:1px solid var(--line)}
+.p-rows > div:last-child{border-bottom:1px solid var(--line)}
+.p-rows dt{grid-column:1/7}
+.p-rows dd{grid-column:8/13;margin:0;font-size:clamp(16px,1.3vw,20px);font-weight:500;letter-spacing:-.015em;line-height:1.3;text-wrap:balance}
+.p-last{padding-bottom:clamp(80px,10vw,150px)}
+@media (max-width:860px){
+  .p-two > :first-child,.p-two > :last-child{grid-column:1/-1}
+  .p-rows dt,.p-rows dd{grid-column:1/-1}
+  .p-rows > div{row-gap:6px}
+  .p-sec{margin-top:76px}
+  .p-nums b{font-size:30px;font-stretch:112%}
+}
+
+/* ===== Undersidorna: rubriker till vänster, innehåll till höger, i en samlad spalt =====
+   Sidan har en fast bredd mitt på skärmen, så inget trycks ut mot kanterna. Inom den står rubriken i en smal vänsterspalt och innehållet i en bred högerspalt. Varje avsnitt börjar med en tunn linje, där en kort ljusare bit markerar rubriken. Sidrubriken är stor och vänsterställd, med en linje som dras ut åt höger. */
+:root{--wrap:1160px;--edge:max(var(--pad),calc((100% - var(--wrap)) / 2 + var(--pad)))}
+.p{max-width:var(--wrap);margin:0 auto}
+.f-head{display:grid;place-items:end stretch;height:clamp(300px,50svh,520px);padding:0 var(--edge) clamp(34px,5svh,64px)}
+.f-head h1.t1{display:flex;align-items:flex-end;gap:clamp(16px,2.2vw,34px);width:auto;margin:0;font-size:clamp(46px,7vw,112px);font-weight:500;font-stretch:108%;letter-spacing:-.045em;line-height:.86;text-transform:none;white-space:nowrap;color:var(--bone);clip-path:none;mix-blend-mode:normal;transform:none;text-shadow:0 0 24px rgba(0,0,0,.5)}
+.f-head h1.t1 span{display:block;margin:0;clip-path:inset(0 0 100% 0);transform:translateY(.35em);transition:clip-path 1.2s cubic-bezier(.65,0,.15,1) .15s,transform 1.2s cubic-bezier(.65,0,.15,1) .15s}
+.f-head h1.t1 i{flex:1;height:1px;margin-bottom:.1em;background:rgba(218,215,212,.55);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.65,0,.15,1) .7s}
+.ready .f-head h1.t1 span{clip-path:inset(-10% -4% -20% -4%);transform:none}
+.ready .f-head h1.t1 i{transform:none}
+.sx{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(24px,4.4vw,72px);align-items:start;margin-top:clamp(72px,8.5vw,136px);padding-top:clamp(22px,2.4vw,34px);border-top:1px solid var(--line)}
+.sx::before{content:"";position:absolute;left:0;top:-1px;width:clamp(44px,5vw,72px);height:1px;background:var(--bone)}
+.p > .sx:first-child{margin-top:clamp(8px,1.4vw,20px)}
+.sx-t{position:sticky;top:clamp(96px,13vh,128px)}
+.t2{margin:0;font-size:clamp(23px,2.3vw,34px);font-weight:500;letter-spacing:-.035em;line-height:1.08;text-wrap:balance;color:var(--bone)}
+.sx-t .p-lab{margin-bottom:12px}
+.sx-t .p-txt{margin-top:14px;font-size:clamp(15px,1.1vw,17px)}
+.p-lead{margin:0 0 clamp(16px,1.8vw,24px);max-width:22ch;font-size:clamp(26px,3vw,46px);font-weight:500;letter-spacing:-.038em;line-height:1.04;text-wrap:balance}
+.sx-c .p-txt{max-width:54ch}
+.sx-c .p-nums{margin-top:clamp(30px,3.4vw,50px);max-width:560px}
+.p-rows > div{grid-template-columns:minmax(110px,.3fr) 1fr}
+.p-rows dt,.p-rows dd{grid-column:auto}
+.f-end{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(24px,4.4vw,72px);padding-left:var(--edge);padding-right:var(--edge);min-height:0;padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(56px,6vw,96px);align-items:start}
+.f-end .e-main{grid-column:1;display:block}
+.f-end h2{font-size:clamp(23px,2.3vw,34px);letter-spacing:-.035em;line-height:1.08}
+.f-end .e-cols{grid-column:2;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px}
+.f-end .e-col{grid-column:auto;padding:0}
+.s-foot{padding-left:var(--edge);padding-right:var(--edge)}
+@media (max-width:860px){
+  .sx{grid-template-columns:1fr;row-gap:22px;margin-top:68px}
+  .sx-t{position:static}
+  .f-head{height:clamp(250px,40svh,380px)}
+  .f-head h1.t1{font-size:clamp(44px,13vw,64px)}
+  .p-rows > div{grid-template-columns:1fr}
+  .f-end{grid-template-columns:1fr;row-gap:26px}
+  .f-end .e-cols{grid-column:1;grid-template-columns:1fr 1fr}
+  .f-end .e-main + .e-col{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){.f-head h1.t1 span,.f-head h1.t1 i{clip-path:none;transform:none;transition:none}}
+.f-end .e-cols{justify-content:start;column-gap:clamp(30px,4.4vw,72px)}
+
+/* Sidrubriken, ny: mindre, utan streck, och står ovanför innehållsspalten i stället för längst ut till vänster. Effekten ligger i bokstäverna: de börjar suddiga, tunna och breda och dras in i skärpa en i taget, som när en kamera ställer in fokus. */
+.f-head{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(24px,4.4vw,72px);height:clamp(250px,42svh,430px);padding-bottom:clamp(30px,4.4svh,54px)}
+.f-head h1.tt{grid-column:2;align-self:end;justify-self:start;margin:0;font-size:clamp(32px,4vw,60px);font-weight:500;font-stretch:100%;letter-spacing:-.035em;line-height:1;text-transform:none;white-space:nowrap;color:var(--bone);clip-path:none;mix-blend-mode:normal;transform:none;transition:none;text-shadow:0 0 22px rgba(0,0,0,.45)}
+.f-head h1.tt .w{display:inline-block;margin:0;white-space:nowrap}
+.f-head h1.tt .l{display:inline-block;margin:0;opacity:0;filter:blur(14px);transform:translateY(.16em) scale(1.12);font-weight:200;font-stretch:125%;
+  transition:opacity .7s ease calc(var(--i) * 60ms + .25s),filter 1.1s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 60ms + .25s),transform 1.2s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 60ms + .25s),font-weight 1.2s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 60ms + .25s),font-stretch 1.2s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 60ms + .25s)}
+.ready .f-head h1.tt .l{opacity:1;filter:none;transform:none;font-weight:500;font-stretch:100%}
+@media (hover:hover){.f-head h1.tt .l{cursor:default}.ready .f-head h1.tt .l:hover{font-weight:700;font-stretch:118%;transition:font-weight .35s var(--ease),font-stretch .35s var(--ease)}}
+@media (max-width:860px){
+  .f-head{grid-template-columns:1fr;height:clamp(220px,34svh,320px)}
+  .f-head h1.tt{grid-column:1;font-size:clamp(32px,9.4vw,44px)}
+}
+@media (prefers-reduced-motion:reduce){.f-head h1.tt .l{opacity:1;filter:none;transform:none;font-weight:500;font-stretch:100%;transition:none}}
+
+/* ===== Bilden bär sidan =====
+   Varje undersida öppnar med en stor bild eller ett klipp ur filmerna, med rubriken nere till vänster. Längre ner bryts texten av med fler rörliga bilder. Texten är kortare och större, så att sidan liknar det bolaget gör. */
+.f-head.hero{display:grid;grid-template-columns:1fr;align-items:end;height:clamp(420px,80svh,840px);padding:0 var(--edge) clamp(30px,5.4svh,64px);overflow:hidden;isolation:isolate}
+.hero-m{position:absolute;inset:0;z-index:-1;margin:0;background:#050505}
+.hero-m img,.hero-m video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.05 + var(--s,0) * .1));opacity:0;transition:opacity 1.6s ease}
+.ready .hero-m img,.ready .hero-m video{opacity:1}
+.hero-m::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,.12) 28%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.82) 88%,#000 100%)}
+.f-head.hero h1.tt{grid-column:1;font-size:clamp(36px,5vw,76px);text-shadow:0 0 30px rgba(0,0,0,.6)}
+.hero-cap{position:absolute;right:var(--edge);bottom:clamp(34px,5.8svh,70px);margin:0;max-width:44%;text-align:right;font-size:11px;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;color:rgba(218,215,212,.64)}
+.say{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(14px,1.6vw,26px);row-gap:clamp(20px,2.4vw,34px);margin-top:clamp(40px,5vw,84px)}
+.say .p-lead{grid-column:1/10;max-width:none;margin:0;font-size:clamp(32px,4.9vw,76px);letter-spacing:-.045em;line-height:.98}
+.say .p-txt{grid-column:6/12;max-width:46ch;font-size:clamp(16px,1.3vw,20px)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(30px,6vw,100px);align-items:center;margin-top:clamp(72px,9vw,150px)}
+.split.rev{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.pic{position:relative;margin:0;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#0a0a0a}
+.pic.wide{aspect-ratio:16/10}
+.pic img,.pic video{display:block;width:100%;height:100%;object-fit:cover}
+.pic figcaption,.band figcaption small{position:absolute;left:16px;bottom:14px;right:16px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(218,215,212,.84);text-shadow:0 0 10px #000}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.6));pointer-events:none}
+.pic figcaption{z-index:1}
+.who .p-lab{margin-bottom:14px}
+.who .t-name{margin:0 0 clamp(18px,2vw,28px);font-size:clamp(34px,4.2vw,66px);font-weight:500;letter-spacing:-.04em;line-height:.98}
+.who .p-nums{margin-top:clamp(30px,3.6vw,54px)}
+.band{position:relative;margin:clamp(80px,10vw,160px) 0 0;height:clamp(340px,72svh,760px);overflow:hidden;background:#050505}
+.band video,.band img{display:block;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000 0,rgba(0,0,0,.1) 22%,rgba(0,0,0,.25) 55%,#000 100%)}
+.band figcaption{position:absolute;z-index:1;left:var(--edge);right:var(--edge);bottom:clamp(30px,5vw,70px)}
+.band figcaption small{position:static;display:block;margin-bottom:14px}
+.band figcaption b{display:block;max-width:18ch;font-size:clamp(28px,4vw,62px);font-weight:500;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+@media (max-width:860px){
+  .f-head.hero{height:clamp(380px,66svh,560px)}
+  .f-head.hero h1.tt{font-size:clamp(36px,10.5vw,50px)}
+  .hero-cap{display:none}
+  .say .p-lead,.say .p-txt{grid-column:1/-1}
+  .say .p-lead{font-size:36px}
+  .split,.split.rev{grid-template-columns:1fr;row-gap:30px;margin-top:64px}
+  .pic{aspect-ratio:4/3}
+  .band{height:62svh;margin-top:72px}
+}
+@media (prefers-reduced-motion:reduce){.hero-m img,.hero-m video{transform:none;opacity:1;transition:none}}
+
+/* Avsnittet har redan en linje överst, så första raden i en lista får ingen egen */
+.sx .p-rows > div:first-child{border-top:0;padding-top:0}
+
+/* Slutdelen "Vill du göra film?" och sidfoten går över hela sidans bredd på alla undersidor, med samma kantmarginal som menyn */
+.f-end,.s-foot,.f-foot{margin-left:0;margin-right:0;padding-left:var(--pad);padding-right:var(--pad)}
+.f-end .e-cols{justify-content:space-between}
+@media (max-width:860px){.f-end .e-cols{justify-content:start}}
+@media (min-width:861px){.f-end .e-cols{justify-self:stretch}}
+
+/* Sidrubriken i heron: stor och tät, längst ner till vänster över bilden, med en kort rad under som säger vad sidan handlar om */
+.f-head.hero{grid-template-rows:1fr auto;row-gap:clamp(12px,1.5vw,24px)}
+.f-head.hero h1.tt{align-self:end;font-size:clamp(54px,10.6vw,170px);letter-spacing:-.055em;line-height:.86;text-shadow:0 0 40px rgba(0,0,0,.45)}
+.hero-sub{grid-column:1;margin:0;max-width:30ch;font-size:clamp(15px,1.35vw,21px);line-height:1.35;color:rgba(218,215,212,.84);text-shadow:0 0 16px rgba(0,0,0,.7);opacity:0;transform:translateY(10px);transition:opacity .9s ease .9s,transform .9s var(--ease,ease) .9s}
+.ready .hero-sub{opacity:1;transform:none}
+@media (max-width:860px){.f-head.hero h1.tt{font-size:clamp(50px,15vw,72px)}}
+@media (prefers-reduced-motion:reduce){.hero-sub{opacity:1;transform:none;transition:none}}
+.hero-sub{max-width:none}
+
+/* Sidrubriken i heron, mindre */
+.f-head.hero h1.tt{font-size:clamp(38px,5.4vw,84px);letter-spacing:-.045em;line-height:.92}
+@media (max-width:860px){.f-head.hero h1.tt{font-size:clamp(38px,11vw,52px)}}

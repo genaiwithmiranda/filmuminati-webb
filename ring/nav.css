@@ -1,0 +1,87 @@
+/* Menyn på alla sidor: små mörka knappar, och sidan man är på är en större ljus knapp */
+#nav nav.seg{position:relative;display:flex;align-items:center;gap:8px;font-size:13px}
+#nav nav.seg a{position:relative;display:inline-flex;align-items:center;height:34px;min-height:0;padding:0 15px;margin:0;border-radius:999px;
+  background:rgba(38,40,43,.86);color:var(--bone);font-weight:500;line-height:1;white-space:nowrap;text-shadow:none;transform:none;
+  transition:height .5s cubic-bezier(.3,1.35,.5,1),padding .5s cubic-bezier(.3,1.35,.5,1),margin .5s cubic-bezier(.3,1.35,.5,1),font-size .5s cubic-bezier(.3,1.35,.5,1),background .3s,color .3s}
+#nav nav.seg a::after{display:none}
+#nav nav.seg a:hover{background:rgba(78,82,86,.92)}
+#nav nav.seg a.on,#nav nav.seg:not(.js) a[aria-current]{height:46px;padding:0 24px;margin:0 3px;font-size:16.5px;background:var(--bone);color:#000}
+#nav nav.seg a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#nav nav.seg.still a{transition:none}
+.nav-pill{display:none}
+@media (max-width:760px){
+  #nav .nav-logo img{width:46px;height:46px}
+  #nav nav.seg{gap:4px;font-size:12px}
+  #nav nav.seg a{height:40px;padding:0 9px}
+  #nav nav.seg a.on,#nav nav.seg:not(.js) a[aria-current]{height:44px;padding:0 14px;margin:0 1px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){#nav nav.seg a{transition:none}}
+
+/* Språkväljaren: en liten knapp sist i menyn med en ljus cirkel runt språket man läser på. Vid tryck glider cirkeln över till det andra språket innan sidan byts. */
+#nav nav.seg{margin-left:auto}
+#nav .lang{--d:30px;position:relative;display:inline-flex;align-items:center;height:calc(var(--d) + 6px);margin-left:10px;padding:3px;border-radius:999px;background:rgba(38,40,43,.86);font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1;transition:background .3s}
+#nav .lang::before{content:"";position:absolute;left:3px;top:3px;width:var(--d);height:var(--d);border-radius:50%;background:var(--bone);transition:transform .55s cubic-bezier(.3,1.35,.5,1)}
+#nav .lang[data-cur="en"]::before{transform:translateX(var(--d))}
+#nav .lang span{position:relative;z-index:1;display:grid;place-items:center;width:var(--d);height:var(--d);color:rgba(218,215,212,.64);transition:color .35s,transform .45s cubic-bezier(.3,1.35,.5,1)}
+#nav .lang[data-cur="sv"] span:first-child,#nav .lang[data-cur="en"] span:last-child{color:#000}
+#nav .lang:hover{background:rgba(78,82,86,.92)}
+#nav .lang:hover span{color:var(--bone)}
+#nav .lang[data-cur="sv"]:hover span:first-child,#nav .lang[data-cur="en"]:hover span:last-child{color:#000}
+#nav .lang:active::before{transform:scale(.86)}
+#nav .lang[data-cur="en"]:active::before{transform:translateX(var(--d)) scale(.86)}
+/* bytet: cirkeln glider över, bokstäverna byter färg och det nya språket studsar till */
+#nav .lang.go[data-cur="sv"]::before{transform:translateX(var(--d))}
+#nav .lang.go[data-cur="en"]::before{transform:none}
+#nav .lang.go[data-cur="sv"] span:first-child,#nav .lang.go[data-cur="en"] span:last-child{color:rgba(218,215,212,.64)}
+#nav .lang.go[data-cur="sv"] span:last-child,#nav .lang.go[data-cur="en"] span:first-child{color:#000;transform:scale(1.14)}
+#nav .lang:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+html.lang-out main{opacity:0;transition:opacity .32s ease .12s}
+@media (max-width:760px){
+  #nav .lang{margin-left:8px}
+}
+/* Mobil: en enda menyknapp med tre streck. Vid tryck öppnar sig menyn som en cirkel ur knappen och fyller skärmen, länkarna stiger fram en i taget och strecken vrids till ett kryss. */
+.nav-burger{display:none}
+@media (max-width:560px){
+  #nav{padding-left:16px;padding-right:16px}
+  #nav .nav-logo{position:relative;z-index:2}
+  #nav .nav-logo img{width:44px;height:44px}
+  #nav .lang{--d:30px;position:relative;z-index:2;margin-left:auto;font-size:11px}
+  .nav-burger{position:relative;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin-left:8px;padding:0;border:0;border-radius:50%;background:rgba(38,40,43,.86);color:var(--bone);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .4s,color .4s,transform .3s}
+  .nav-burger:active{transform:scale(.92)}
+  .nav-burger i{position:absolute;left:13px;width:18px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .3s,width .5s cubic-bezier(.7,0,.2,1)}
+  .nav-burger i:nth-child(1){transform:translateY(-6px)}
+  .nav-burger i:nth-child(3){transform:translateY(6px);width:11px}
+  html.menu-open .nav-burger{background:var(--bone);color:#000}
+  html.menu-open .nav-burger i:nth-child(1){transform:rotate(45deg)}
+  html.menu-open .nav-burger i:nth-child(2){opacity:0;transform:scaleX(0)}
+  html.menu-open .nav-burger i:nth-child(3){transform:rotate(-45deg);width:18px}
+  .nav-burger:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+  #nav.has-burger nav.seg{position:fixed;z-index:1;left:0;top:0;width:100vw;height:100vh;height:100dvh;margin:0;padding:120px 24px 110px;box-sizing:border-box;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;font-size:inherit;
+    background:radial-gradient(120% 80% at 100% 0%,#12303d 0%,#050a0d 55%,#000 100%);
+    clip-path:circle(0px at calc(100% - 38px) 36px);visibility:hidden;
+    transition:clip-path .85s cubic-bezier(.7,0,.2,1),visibility 0s .85s}
+  html.menu-open #nav.has-burger nav.seg{clip-path:circle(150vmax at calc(100% - 38px) 36px);visibility:visible;transition:clip-path .95s cubic-bezier(.7,0,.2,1),visibility 0s}
+  #nav.has-burger nav.seg a,#nav.has-burger nav.seg a.on,#nav.has-burger nav.seg:not(.js) a[aria-current]{flex:none;height:auto;padding:6px 0;margin:0;border-radius:0;background:none;
+    font-size:clamp(40px,12.5vw,58px);font-weight:500;letter-spacing:-.045em;line-height:1.08;color:rgba(218,215,212,.42);
+    opacity:0;transform:translateY(46px);transition:opacity .3s,transform .3s,color .3s}
+  #nav.has-burger nav.seg a.on,#nav.has-burger nav.seg a[aria-current]{color:var(--bone)}
+  #nav.has-burger nav.seg a:active{color:var(--blue)}
+  html.menu-open #nav.has-burger nav.seg a{opacity:1;transform:none;transition:opacity .7s ease calc(.28s + var(--i,0) * .075s),transform 1s cubic-bezier(.16,1,.3,1) calc(.28s + var(--i,0) * .075s),color .3s}
+  #nav.has-burger nav.seg a:nth-of-type(2){--i:1}#nav.has-burger nav.seg a:nth-of-type(3){--i:2}#nav.has-burger nav.seg a:nth-of-type(4){--i:3}
+  #nav.has-burger nav.seg::after{content:attr(data-foot);position:absolute;left:24px;right:24px;bottom:34px;padding-top:16px;border-top:1px solid rgba(218,215,212,.16);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(218,215,212,.5);opacity:0;transition:opacity .3s}
+  html.menu-open #nav.has-burger nav.seg::after{opacity:1;transition:opacity .8s ease .7s}
+  html.menu-open,html.menu-open body{overflow:hidden!important}
+  html.menu-open #nav{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  /* utan skript: menyn ligger kvar som en rad under loggan */
+  #nav:not(.has-burger){flex-wrap:wrap;row-gap:10px}
+  #nav:not(.has-burger) nav.seg{order:3;flex:0 0 100%;margin-left:0;gap:5px;font-size:12.5px}
+  #nav:not(.has-burger) nav.seg a{flex:1 1 auto;justify-content:center;height:40px;padding:0 9px}
+}
+@media (max-width:560px) and (prefers-reduced-motion:reduce){
+  #nav.has-burger nav.seg,html.menu-open #nav.has-burger nav.seg{transition:none}
+  #nav.has-burger nav.seg a,html.menu-open #nav.has-burger nav.seg a{transition:none;transform:none}
+  .nav-burger i{transition:none}
+}
+@media (prefers-reduced-motion:reduce){#nav .lang::before,#nav .lang span{transition:none}html.lang-out main{transition:none}}
