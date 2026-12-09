@@ -1,8 +1,16 @@
 # Filmuminati – webbplats
 
+## ▶ Se demon här
+
+**[Öppna demon av Filmuminatis webbplats](https://genaiwithmiranda.github.io/filmuminati-webb/)**
+
+Länken öppnar sajten direkt i webbläsaren. Inget behöver laddas ner.
+
+---
+
 Webbplats för Filmuminati, filmproduktion i Sundsvall. Statisk sajt utan byggsteg.
 
-## Visa sidan
+## Köra sidan på egen dator
 
 Dubbelklicka på `Starta Filmuminati.command` (Mac), eller kör:
 
